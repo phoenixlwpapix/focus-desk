@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Focus Desk 🎯
 
-## Getting Started
+Focus Desk is a modern, beautiful, and highly interactive project management application built with Next.js 16 and Tailwind CSS v4. It features a robust Kanban board associated with clients and projects, designed to help you stay organized and focused.
 
-First, run the development server:
+![Focus Desk Banner](public/nanobanana-pro.png)
+
+## ✨ Features
+
+- **Kanban Board**: Drag-and-drop tasks between columns using `@dnd-kit`.
+- **Client Management**: Organize work by clients with custom generated avatars.
+- **Project Organization**: Create multiple projects per client.
+- **Task Details**:
+  - Priorities (High, Medium, Low) with visual indicators.
+  - Due dates with status warnings.
+  - Tags for better categorization.
+- **Local Persistence**: All data is saved locally using `zustand` persist middleware, so you never lose your progress.
+- **Responsive Design**: Fully responsive layout optimized for desktop and tablet usage.
+- **Modern UI/UX**: Built with a "Pop" aesthetic using Tailwind CSS v4, featuring micro-interactions and smooth transitions.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+- **Drag & Drop**: [dnd-kit](https://dndkit.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Utilities**: `date-fns`, `clsx`, `tailwind-merge`
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ installed
+- pnpm installed (`npm install -g pnpm`)
+
+### Installation
+
+1.  **Clone the repository:**
+
+    ```bash
+    git clone https://github.com/phoenixlwpapix/focus-desk.git
+    cd focus-desk
+    ```
+
+2.  **Install dependencies:**
+
+    ```bash
+    pnpm install
+    ```
+
+3.  **Run the development server:**
+
+    ```bash
+    pnpm dev
+    ```
+
+4.  Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 📂 Project Structure
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+src/
+├── app/                  # Next.js App Router pages
+├── components/           # React components
+│   ├── client/           # Client-related views
+│   ├── kanban/           # Kanban board components (Board, Column, TaskCard)
+│   ├── layout/           # Sidebar and main layout wrapper
+│   ├── project/          # Project overview components
+│   └── ui/               # Reusable UI components (Badge, Modal, etc.)
+├── hooks/                # Custom React hooks (useMounted, etc.)
+├── lib/                  # Utility functions
+├── store/                # Zustand store definition
+└── types/                # TypeScript type definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎨 Customization
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Client Avatar Colors
+Focus Desk uses a curated list of premium colors for client avatars to ensure a polished look. You can customize these in `src/store/useStore.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📄 License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is open source and available under the [MIT License](LICENSE).
